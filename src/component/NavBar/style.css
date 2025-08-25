@@ -1,0 +1,74 @@
+/* === Base Styles === */
+nav {
+  height: 80px;
+  width: 100%;
+  background-color: #fff;
+  border-bottom: 1px solid #dadada;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 4vw;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+}
+
+/* === Navigation Tabs === */
+.navTabContainer {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+}
+
+/* === Nav Links === */
+.navTabContainer a {
+  text-decoration: none;
+  color: #333;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.navTabContainer a:hover h4,
+.navTabContainer a.active h4 {
+  color: #007bff; /* Blue color for active/highlighted text */
+  border-bottom: 2px solid #007bff;
+}
+
+.navTabContainer h4 {
+  font-size: 20px;
+  margin: 0;
+}
+
+/* === Menu Icon (Mobile) === */
+.navTabContainer .Menu {
+  font-size: 3.5vw;
+  display: none;
+}
+
+/* === Responsive (Mobile) === */
+@media (max-width: 576px) {
+  nav {
+    background-color: tomato;
+    color: #fff;
+    height: 60px;
+  }
+
+  .navTabContainer h4 {
+    display: none;
+  }
+
+  .navTabContainer .Menu {
+    display: block;
+    color: #fff;
+    font-size: 8vw;
+  }
+
+  .navTabContainer a {
+    color: #fff;
+  }
+
+  .navTabContainer a:hover h4,
+  .navTabContainer a.active h4 {
+    color: #fff;
+    border-bottom: 2px solid #fff;
+  }
+}

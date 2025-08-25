@@ -1,0 +1,118 @@
+.aboutContainer {
+  width: 100%;
+  margin-top: 80px; /* Space for fixed navbar */
+  /* height: calc(100vh - 80px); */
+  border: 2px solid red;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.aboutContainer h3 {
+  text-align: center;
+  letter-spacing: 0.1em;
+  color: rgb(0 102 255);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.aboutContainer h4 {
+  text-align: center;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 900;
+}
+
+.card-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: stretch; /* Ensures all cards have equal height */
+  gap: 30px;
+  padding: 2vw 4vw;
+  flex-wrap: wrap;
+}
+
+.card-section .card {
+  flex: 1;
+  width: 33%;
+  padding: 2%;
+  display: flex;
+  border: none;
+  border-radius: 12px;
+  flex-direction: column;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  transition: background-color 2s ease, box-shadow 1s ease;
+  justify-content: center;
+}
+/*  */
+.card-section .card:hover {
+  background-color: navy;
+  color: #fff;
+}
+
+.card-section .card:hover h3,
+.card-section .card:hover p,
+.card-section .card:hover a {
+  color: #fff;
+}
+.card-section .card:hover a {
+  text-decoration: underline;
+}
+
+.card-section .card h3 {
+  font-weight: 700;
+  font-size: 2vw;
+  color: black;
+}
+
+.card-section .card .cardImg {
+  width: 80%;
+  aspect-ratio: 1 / 1; /* makes the image area square */
+  object-fit: cover;
+  align-self: center;
+}
+
+.card-section .card a {
+  text-decoration: none;
+  font-size: 2vw;
+}
+
+.autoShow {
+  animation: text-appear both;
+  animation-timeline: view();
+}
+
+@keyframes text-appear {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+@media (max-width: 576px) {
+  .aboutContainer {
+    width: 100%;
+    padding: 1vw 4vw;
+    /* height: calc(100vh - 60px); */
+  }
+  .card-section {
+    display: flex;
+    flex-direction: column;
+  }
+  .card-section .card {
+    width: 100%;
+  }
+  .card-section .card .cardImg {
+    width: 100%;
+    aspect-ratio: 0.4 / 0.4; /* makes the image area square */
+    object-fit: cover;
+  }
+  .card-section .card a {
+    font-size: 5vw;
+  }
+}
